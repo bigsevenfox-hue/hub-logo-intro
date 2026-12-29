@@ -1,7 +1,20 @@
 # Hub Intro Studio
 
-纯前端、零依赖的经典黑橙风格片头 Logo 动画生成器与模板。  
-打开浏览器即可实时修改文字、动画时长、配色、画幅与音效，并支持一键导出 **PNG** 或 **60fps WebM 高清视频**。
+<p align="center">
+  <strong><a href="README.md">中文</a></strong> · <strong><a href="README_EN.md">English</a></strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Zero%20Dependency-HTML%20%2F%20CSS%20%2F%20JS-ff9200?style=flat-square" alt="Zero Dependency" />
+  <img src="https://img.shields.io/badge/Export-PNG%20%7C%2060fps%20WebM-222222?style=flat-square" alt="Export" />
+  <img src="https://img.shields.io/badge/Audio-Web%20Audio%20API-222222?style=flat-square" alt="Web Audio" />
+  <img src="https://img.shields.io/badge/License-MIT-success?style=flat-square" alt="MIT License" />
+</p>
+
+纯前端、零依赖的经典黑橙徽章风格（经典 Hub 梗图/片头风格）**Logo 片头动画生成器与网页模板**。  
+打开浏览器即可实时修改文字、动画时长、配色、画幅与鼓点音效，并支持一键导出 **PNG** 或 **60fps WebM 高清视频**。
+
+> English users: please check **[README_EN.md](README_EN.md)** for full English documentation.
 
 ![预览界面](assets/preview.png)
 
@@ -47,7 +60,7 @@
 
 1. 打开仓库 **Settings → Pages**
 2. **Source** 选择 `Deploy from a branch`，分支选 `main`、目录选 `/ (root)`
-3. 保存后即可获得公开在线访问链接。
+3. 保存后即可通过 `https://bigsevenfox-hue.github.io/hub-logo-intro/` 在线访问。
 
 ## 快捷键
 
@@ -63,14 +76,15 @@
 
 ```text
 hub-logo-intro/
-├── index.html      # 页面结构与控制面板
+├── index.html      # 页面结构、SEO 元信息与控制面板
 ├── style.css       # 暗黑工作台样式与响应式布局
 ├── app.js          # Canvas 渲染引擎、音效合成与 PNG/WebM 导出
 ├── assets/
 │   ├── preview.png     # 主界面预览图
 │   └── keyframes.png   # 关键帧分镜图
 ├── LICENSE         # MIT 许可证
-└── README.md
+├── README.md       # 中文说明
+└── README_EN.md    # English Documentation
 ```
 
 ## 浏览器兼容性与说明
