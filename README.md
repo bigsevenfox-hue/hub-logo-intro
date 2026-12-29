@@ -5,7 +5,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Zero%20Dependency-HTML%20%2F%20CSS%20%2F%20JS-ff9200?style=flat-square" alt="Zero Dependency" />
+  <a href="https://bigsevenfox-hue.github.io/hub-logo-intro/"><img src="https://img.shields.io/badge/Live%20Demo-%E7%AB%8B%E5%8D%B3%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-ff9200?style=flat-square&logo=github" alt="Live Demo" /></a>
+  <img src="https://img.shields.io/badge/Zero%20Dependency-HTML%20%2F%20CSS%20%2F%20JS-222222?style=flat-square" alt="Zero Dependency" />
   <img src="https://img.shields.io/badge/Export-PNG%20%7C%2060fps%20WebM-222222?style=flat-square" alt="Export" />
   <img src="https://img.shields.io/badge/Audio-Web%20Audio%20API-222222?style=flat-square" alt="Web Audio" />
   <img src="https://img.shields.io/badge/License-MIT-success?style=flat-square" alt="MIT License" />
@@ -14,6 +15,10 @@
 纯前端、零依赖的经典黑橙徽章风格（经典 Hub 梗图/片头风格）**Logo 片头动画生成器与网页模板**。  
 打开浏览器即可实时修改文字、动画时长、配色、画幅与鼓点音效，并支持一键导出 **PNG** 或 **60fps WebM 高清视频**。
 
+> [!TIP]
+> **无需下载或部署，点击即可直接在线使用：**  
+> **[https://bigsevenfox-hue.github.io/hub-logo-intro/](https://bigsevenfox-hue.github.io/hub-logo-intro/)** （英文界面：[?lang=en](https://bigsevenfox-hue.github.io/hub-logo-intro/?lang=en)）
+>
 > English users: please check **[README_EN.md](README_EN.md)** for full English documentation.
 
 ![预览界面](assets/preview.png)

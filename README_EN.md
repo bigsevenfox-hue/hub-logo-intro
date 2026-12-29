@@ -5,7 +5,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Zero%20Dependency-HTML%20%2F%20CSS%20%2F%20JS-ff9200?style=flat-square" alt="Zero Dependency" />
+  <a href="https://bigsevenfox-hue.github.io/hub-logo-intro/?lang=en"><img src="https://img.shields.io/badge/Live%20Demo-Open%20in%20Browser-ff9200?style=flat-square&logo=github" alt="Live Demo" /></a>
+  <img src="https://img.shields.io/badge/Zero%20Dependency-HTML%20%2F%20CSS%20%2F%20JS-222222?style=flat-square" alt="Zero Dependency" />
   <img src="https://img.shields.io/badge/Export-PNG%20%7C%2060fps%20WebM-222222?style=flat-square" alt="Export" />
   <img src="https://img.shields.io/badge/Audio-Web%20Audio%20API-222222?style=flat-square" alt="Web Audio" />
   <img src="https://img.shields.io/badge/License-MIT-success?style=flat-square" alt="MIT License" />
@@ -13,6 +14,10 @@
 
 A **zero-dependency, pure HTML/CSS/Canvas web template** for generating classic black-and-orange badge **logo intro animations** (inspired by the iconic Hub-style intro meme).  
 Customize text, animation duration, colors, aspect ratio, and synthesized drum SFX directly in your browser, then export as **PNG** or **60fps WebM video**.
+
+> [!TIP]
+> **Ready to use online — no installation or setup required:**  
+> **[https://bigsevenfox-hue.github.io/hub-logo-intro/?lang=en](https://bigsevenfox-hue.github.io/hub-logo-intro/?lang=en)** (Chinese UI: [default](https://bigsevenfox-hue.github.io/hub-logo-intro/?lang=zh))
 
 ![UI Preview](assets/preview.png)
 
