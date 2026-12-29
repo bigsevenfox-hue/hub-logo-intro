@@ -29,6 +29,7 @@ Customize text, animation duration, colors, aspect ratio, and synthesized drum S
 ## Features
 
 - **Fully Editable Text**: Customize the left headline, right badge text, optional subtitle (auto-hidden when empty), and opening status word — supports both Latin and CJK characters with automatic sizing.
+- **Bilingual UI (EN / 中文)**: One-click language switcher in the top bar (auto-detects browser locale and remembers preference), plus `?lang=en` / `?lang=zh` query parameter support.
 - **Scalable Duration**: Adjust total length from `0.8s` to `15s` via slider, exact input, or quick presets. Every keyframe and audio hit scales proportionally.
 - **4 Animation Presets**:
   - `Replica` — Full 5-act storyboard intro
@@ -58,7 +59,7 @@ Since this is a pure static site:
 
 1. Go to **Settings → Pages** in your GitHub repository.
 2. Under **Source**, choose `Deploy from a branch`, select `main` and `/ (root)`.
-3. Save — your live demo will be available at `https://bigsevenfox-hue.github.io/hub-logo-intro/`.
+3. Save — your live demo will be available at `https://bigsevenfox-hue.github.io/hub-logo-intro/?lang=en`.
 
 ## Keyboard Shortcuts
 

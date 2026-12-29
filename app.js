@@ -1,6 +1,187 @@
 (() => {
   'use strict';
 
+  // === 中英双语词典 (支持 ?lang=en / ?lang=zh 及 localStorage 记忆) ===
+  const I18N = {
+    zh: {
+      htmlLang: 'zh-CN',
+      pageTitle: 'Hub Intro Studio — 原片级片头 Logo 动画生成器',
+      brandSub: '原片级片头动画复刻器',
+      langSwitch: 'EN',
+      fullscreen: '全屏纯净',
+      fullscreenTitle: '纯净全屏播放 (F)',
+      exportPng: '导出 PNG',
+      exportPngTitle: '下载当前画面为 PNG',
+      exportVideo: '导出视频',
+      exportVideoTitle: '导出高清动画视频',
+      recording: '录制中...',
+      preparingExport: '准备渲染导出...',
+      recordingProgress: (pct) => `正在录制导出 ${pct}%`,
+      fullscreenHint: '按 <kbd>Space</kbd> 播放/暂停 · <kbd>R</kbd> 重播 · <kbd>ESC</kbd> 退出全屏',
+      shortcutsMeta: '快捷键：<kbd>Space</kbd> / <kbd>R</kbd> / <kbd>F</kbd>',
+      playPauseTitle: '播放 / 暂停 (Space)',
+      replayTitle: '从头重播 (R)',
+      loopTitle: '循环播放',
+      soundTitle: '开启 / 关闭鼓点与点击音效',
+      cardText: '文字内容',
+      labelLeft: '左侧主文字（白字）',
+      labelRight: '右侧徽章（黑字）',
+      labelSub: '下方副标题（可选）',
+      labelStatus: '开场状态词',
+      phLeft: '输入左侧文字',
+      phRight: '输入徽章文字',
+      phSub: '留空则隐藏',
+      cardAnim: '动画与时长',
+      labelDuration: '动画总时长（秒）',
+      durSnappy: '2.0s 快切',
+      durReplica: '3.0s 原片',
+      durSmooth: '4.5s 舒展',
+      durSlow: '6.0s 慢放',
+      labelStyle: '动画风格',
+      styleStory: '原片复刻',
+      styleClassic: '经典弹入',
+      styleSlide: '撞击汇聚',
+      styleType: '打字弹出',
+      labelLayout: '排列方向',
+      layoutH: '横排',
+      layoutV: '竖排',
+      labelRatio: '画面比例',
+      optSheen: '徽章高光扫过',
+      optFadeOut: '结尾平滑淡出',
+      optBreathe: '定格微呼吸',
+      optVignette: '暗角氛围',
+      cardAppearance: '外观与配色',
+      themeClassic: '原片橙黑 #FF9200',
+      themeCyan: '电光蓝黑',
+      themePink: '赛博粉黑',
+      themeEmerald: '翡翠绿黑',
+      themeRed: '影院红黑',
+      themeGold: '流金白黑',
+      colBg: '背景',
+      colLeft: '左字',
+      colBadge: '徽章',
+      colBadgeText: '右字',
+      labelScale: '字号缩放',
+      labelRadius: '徽章圆角',
+      labelGap: '图文间距',
+      stage1: '幕 1/5 · 状态灯闪烁',
+      stage2: '幕 2/5 · 笔记本上传展开',
+      stage3: '幕 3/5 · 变形播放按钮',
+      stage4: '幕 4/5 · 鼠标指针点击',
+      stage5: '幕 5/5 · Logo 旋转弹入',
+      modeClassic: '经典弹入模式',
+      modeSlide: '撞击汇聚模式',
+      modeType: '打字弹出模式',
+      modePreview: '预览模式',
+      extraPreset: { label: '摸鱼 社区', left: '摸鱼', right: '社区', sub: 'take a break', status: 'CHILLING' },
+      toastPng: '已导出当前帧 PNG',
+      toastNoRecorder: '当前浏览器不支持视频录制，请使用新版 Chrome / Edge',
+      toastVideoOk: '视频导出成功！',
+      toastVideoFail: '导出失败，请重试',
+      toastFsBlocked: '浏览器阻止了全屏请求',
+      toastLoopOn: '已开启循环播放',
+      toastLoopOff: '已关闭循环播放',
+      toastSoundOn: '已开启鼓点与点击音效',
+      toastSoundOff: '已静音',
+      toastLang: '已切换为中文',
+    },
+    en: {
+      htmlLang: 'en',
+      pageTitle: 'Hub Intro Studio — Logo Intro Animation Generator',
+      brandSub: 'Logo Intro Animation Studio',
+      langSwitch: '中文',
+      fullscreen: 'Fullscreen',
+      fullscreenTitle: 'Fullscreen playback (F)',
+      exportPng: 'PNG',
+      exportPngTitle: 'Download current frame as PNG',
+      exportVideo: 'Export Video',
+      exportVideoTitle: 'Export 60fps WebM video',
+      recording: 'Recording...',
+      preparingExport: 'Preparing export...',
+      recordingProgress: (pct) => `Recording export ${pct}%`,
+      fullscreenHint: '<kbd>Space</kbd> Play/Pause · <kbd>R</kbd> Replay · <kbd>ESC</kbd> Exit',
+      shortcutsMeta: 'Shortcuts: <kbd>Space</kbd> / <kbd>R</kbd> / <kbd>F</kbd>',
+      playPauseTitle: 'Play / Pause (Space)',
+      replayTitle: 'Replay from start (R)',
+      loopTitle: 'Toggle loop playback',
+      soundTitle: 'Toggle drum & click SFX',
+      cardText: 'Text',
+      labelLeft: 'Left Text (White)',
+      labelRight: 'Badge Text (Dark)',
+      labelSub: 'Subtitle (Optional)',
+      labelStatus: 'Intro Status',
+      phLeft: 'Enter left text',
+      phRight: 'Enter badge text',
+      phSub: 'Leave blank to hide',
+      cardAnim: 'Animation & Timing',
+      labelDuration: 'Duration (seconds)',
+      durSnappy: '2.0s Fast',
+      durReplica: '3.0s Ref',
+      durSmooth: '4.5s Mid',
+      durSlow: '6.0s Slow',
+      labelStyle: 'Animation Style',
+      styleStory: 'Replica',
+      styleClassic: 'Classic',
+      styleSlide: 'Slide',
+      styleType: 'Type',
+      labelLayout: 'Layout',
+      layoutH: 'Row',
+      layoutV: 'Stack',
+      labelRatio: 'Aspect Ratio',
+      optSheen: 'Badge sheen',
+      optFadeOut: 'Fade out',
+      optBreathe: 'Subtle breathe',
+      optVignette: 'Vignette',
+      cardAppearance: 'Appearance & Colors',
+      themeClassic: 'Classic Orange #FF9200',
+      themeCyan: 'Electric Cyan',
+      themePink: 'Cyber Pink',
+      themeEmerald: 'Emerald Green',
+      themeRed: 'Cinema Red',
+      themeGold: 'Gold & Black',
+      colBg: 'BG',
+      colLeft: 'Text',
+      colBadge: 'Badge',
+      colBadgeText: 'Badge Text',
+      labelScale: 'Font Scale',
+      labelRadius: 'Corner Radius',
+      labelGap: 'Spacing',
+      stage1: 'Act 1/5 · Status blink',
+      stage2: 'Act 2/5 · Laptop & upload',
+      stage3: 'Act 3/5 · Morph to play',
+      stage4: 'Act 4/5 · Cursor click',
+      stage5: 'Act 5/5 · Logo reveal',
+      modeClassic: 'Classic Pop mode',
+      modeSlide: 'Slide & Snap mode',
+      modeType: 'Type & Pop mode',
+      modePreview: 'Preview mode',
+      extraPreset: { label: 'Dev hub', left: 'Dev', right: 'hub', sub: 'ship faster', status: 'BUILDING' },
+      toastPng: 'Exported current frame as PNG',
+      toastNoRecorder: 'Video export is not supported here. Try latest Chrome / Edge.',
+      toastVideoOk: 'Video exported successfully!',
+      toastVideoFail: 'Export failed. Please try again.',
+      toastFsBlocked: 'Fullscreen request was blocked by browser',
+      toastLoopOn: 'Loop enabled',
+      toastLoopOff: 'Loop disabled',
+      toastSoundOn: 'SFX enabled',
+      toastSoundOff: 'Muted',
+      toastLang: 'Switched to English',
+    },
+  };
+
+  function detectInitialLang() {
+    try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      if (urlLang === 'en' || urlLang === 'zh') return urlLang;
+      const saved = localStorage.getItem('hub_intro_lang');
+      if (saved === 'en' || saved === 'zh') return saved;
+    } catch (_) {}
+    return /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  const tr = (key) => (I18N[currentLang] || I18N.en)[key];
+
   const RATIO_SPECS = {
     '16:9': { width: 1920, height: 1080, label: '1920 × 1080 · 16:9' },
     '9:16': { width: 1080, height: 1920, label: '1080 × 1920 · 9:16' },
@@ -58,6 +239,9 @@
     btnSound: document.getElementById('btnSound'),
     iconSoundOff: document.getElementById('iconSoundOff'),
     iconSoundOn: document.getElementById('iconSoundOn'),
+    btnLang: document.getElementById('btnLang'),
+    langLabel: document.getElementById('langLabel'),
+    chipExtra: document.getElementById('chipExtra'),
     btnFullscreen: document.getElementById('btnFullscreen'),
     fullscreenHint: document.getElementById('fullscreenHint'),
     btnExportPng: document.getElementById('btnExportPng'),
@@ -120,6 +304,50 @@
     outBackSoft: (t) => ease.outBack(t, 1.25),
     outBackPunch: (t) => ease.outBack(t, 2.35),
   };
+
+  function applyLang(lang, notify = false) {
+    currentLang = lang === 'zh' ? 'zh' : 'en';
+    const dict = I18N[currentLang];
+    document.documentElement.lang = dict.htmlLang;
+    document.title = dict.pageTitle;
+    el.langLabel.textContent = dict.langSwitch;
+
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.dataset.i18n;
+      if (dict[key] !== undefined) node.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((node) => {
+      const key = node.dataset.i18nHtml;
+      if (dict[key] !== undefined) node.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((node) => {
+      const key = node.dataset.i18nTitle;
+      if (dict[key] !== undefined) node.title = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
+      const key = node.dataset.i18nPlaceholder;
+      if (dict[key] !== undefined) node.placeholder = dict[key];
+    });
+
+    if (el.chipExtra && dict.extraPreset) {
+      el.chipExtra.textContent = dict.extraPreset.label;
+      el.chipExtra.dataset.left = dict.extraPreset.left;
+      el.chipExtra.dataset.right = dict.extraPreset.right;
+      el.chipExtra.dataset.sub = dict.extraPreset.sub;
+      el.chipExtra.dataset.status = dict.extraPreset.status;
+    }
+
+    if (state.isExporting) {
+      el.exportVideoLabel.textContent = dict.recording;
+    }
+
+    try {
+      localStorage.setItem('hub_intro_lang', currentLang);
+    } catch (_) {}
+
+    renderFrame(clamp(state.elapsed / Math.max(0.01, state.duration), 0, 1));
+    if (notify) showToast(dict.toastLang);
+  }
 
   // === 提示气泡 ===
   let toastTimer = null;
@@ -576,11 +804,11 @@
     const fontFamily = 'Arial, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif';
 
     // 更新状态指示文字
-    if (p < 0.155) el.metaStage.textContent = '幕 1/5 · 状态灯闪烁';
-    else if (p < 0.365) el.metaStage.textContent = '幕 2/5 · 笔记本上传展开';
-    else if (p < 0.415) el.metaStage.textContent = '幕 3/5 · 变形播放按钮';
-    else if (p < 0.555) el.metaStage.textContent = '幕 4/5 · 鼠标指针点击';
-    else el.metaStage.textContent = '幕 5/5 · Logo 旋转弹入';
+    if (p < 0.155) el.metaStage.textContent = tr('stage1');
+    else if (p < 0.365) el.metaStage.textContent = tr('stage2');
+    else if (p < 0.415) el.metaStage.textContent = tr('stage3');
+    else if (p < 0.555) el.metaStage.textContent = tr('stage4');
+    else el.metaStage.textContent = tr('stage5');
 
     // —— 幕一：● WORKING 闪烁（p: 0.00 – 0.155）——
     if (p < 0.185) {
@@ -908,11 +1136,11 @@
   function renderSimpleFrame(p, W, H) {
     const geom = computeLogoGeometry(ctx, W, H, state.leftText, state.rightText, state.subtitleText);
     const stageNames = {
-      classic: '经典弹入模式',
-      slide: '撞击汇聚模式',
-      type: '打字弹出模式',
+      classic: tr('modeClassic'),
+      slide: tr('modeSlide'),
+      type: tr('modeType'),
     };
-    el.metaStage.textContent = stageNames[state.style] || '预览模式';
+    el.metaStage.textContent = stageNames[state.style] || tr('modePreview');
 
     const pose = {
       masterScale: 1,
@@ -1198,14 +1426,14 @@
     link.download = `${safeName}.png`;
     link.href = el.canvas.toDataURL('image/png');
     link.click();
-    showToast('已导出当前帧 PNG');
+    showToast(tr('toastPng'));
   }
 
   // === 导出 60fps WebM 视频 ===
   async function exportVideo() {
     if (state.isExporting) return;
     if (typeof MediaRecorder === 'undefined' || !el.canvas.captureStream) {
-      showToast('当前浏览器不支持视频录制，请使用新版 Chrome / Edge');
+      showToast(tr('toastNoRecorder'));
       return;
     }
 
@@ -1225,10 +1453,10 @@
     audio.stopAll();
 
     el.btnExportVideo.disabled = true;
-    el.exportVideoLabel.textContent = '录制中...';
+    el.exportVideoLabel.textContent = tr('recording');
     el.exportOverlay.hidden = false;
     el.exportBarFill.style.width = '0%';
-    el.exportText.textContent = '准备渲染导出...';
+    el.exportText.textContent = tr('preparingExport');
 
     try {
       const fps = 60;
@@ -1264,7 +1492,7 @@
           renderFrame(p);
           const pct = Math.round(p * 100);
           el.exportBarFill.style.width = `${pct}%`;
-          el.exportText.textContent = `正在录制导出 ${pct}%`;
+          el.exportText.textContent = tr('recordingProgress')(pct);
           if (p < 1) requestAnimationFrame(step);
           else resolve();
         }
@@ -1283,10 +1511,10 @@
       a.href = url;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 3000);
-      showToast('视频导出成功！');
+      showToast(tr('toastVideoOk'));
     } catch (err) {
       console.error(err);
-      showToast('导出失败，请重试');
+      showToast(tr('toastVideoFail'));
     } finally {
       audio.stopAll();
       state.isExporting = false;
@@ -1294,7 +1522,7 @@
       state.elapsed = prevElapsed;
       lastTimestamp = performance.now();
       el.btnExportVideo.disabled = false;
-      el.exportVideoLabel.textContent = '导出视频';
+      el.exportVideoLabel.textContent = tr('exportVideo');
       el.exportOverlay.hidden = true;
     }
   }
@@ -1310,7 +1538,7 @@
           clearTimeout(hintTimer);
           hintTimer = setTimeout(() => el.fullscreenHint.classList.remove('is-visible'), 2600);
           replay();
-        }).catch(() => showToast('浏览器阻止了全屏请求'));
+        }).catch(() => showToast(tr('toastFsBlocked')));
       }
     } else {
       document.exitFullscreen().catch(() => {});
@@ -1332,10 +1560,14 @@
     updateTransportUI();
   });
 
+  el.btnLang.addEventListener('click', () => {
+    applyLang(currentLang === 'zh' ? 'en' : 'zh', true);
+  });
+
   el.btnLoop.addEventListener('click', () => {
     state.loop = !state.loop;
     el.btnLoop.classList.toggle('is-active', state.loop);
-    showToast(state.loop ? '已开启循环播放' : '已关闭循环播放');
+    showToast(tr(state.loop ? 'toastLoopOn' : 'toastLoopOff'));
   });
 
   el.btnSound.addEventListener('click', () => {
@@ -1345,11 +1577,11 @@
     el.iconSoundOn.style.display = state.sound ? 'block' : 'none';
     if (state.sound) {
       audio.ensure();
-      showToast('已开启鼓点与点击音效');
+      showToast(tr('toastSoundOn'));
       replay();
     } else {
       audio.stopAll();
-      showToast('已静音');
+      showToast(tr('toastSoundOff'));
     }
   });
 
@@ -1504,6 +1736,7 @@
   // 启动
   syncCanvasResolution();
   syncColorInputs();
+  applyLang(currentLang, false);
   updateTransportUI();
   renderFrame(0);
   requestAnimationFrame(tick);

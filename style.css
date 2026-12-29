@@ -791,6 +791,7 @@ input[type="range"]::-moz-range-thumb {
     display: none;
   }
 
+  .btn-lang span,
   .btn-primary span {
     display: inline;
   }

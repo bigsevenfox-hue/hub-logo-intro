@@ -14,31 +14,35 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 顶部栏 -->
+    <!-- Top bar -->
     <header class="topbar">
       <div class="brand">
         <span class="brand-left">Hub</span><span class="brand-badge">Intro</span>
-        <span class="brand-sub">原片级片头动画复刻器</span>
+        <span class="brand-sub" data-i18n="brandSub">原片级片头动画复刻器</span>
       </div>
       <div class="topbar-actions">
-        <button id="btnFullscreen" class="btn btn-ghost" title="纯净全屏播放 (F)">
+        <button id="btnLang" class="btn btn-ghost btn-lang" title="Switch language / 切换语言" aria-label="Switch language">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+          <span id="langLabel">EN</span>
+        </button>
+        <button id="btnFullscreen" class="btn btn-ghost" data-i18n-title="fullscreenTitle" title="纯净全屏播放 (F)">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-          <span>全屏纯净</span>
+          <span data-i18n="fullscreen">全屏纯净</span>
         </button>
-        <button id="btnExportPng" class="btn btn-ghost" title="下载当前画面为 PNG">
+        <button id="btnExportPng" class="btn btn-ghost" data-i18n-title="exportPngTitle" title="下载当前画面为 PNG">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-          <span>导出 PNG</span>
+          <span data-i18n="exportPng">导出 PNG</span>
         </button>
-        <button id="btnExportVideo" class="btn btn-primary" title="导出高清动画视频">
+        <button id="btnExportVideo" class="btn btn-primary" data-i18n-title="exportVideoTitle" title="导出高清动画视频">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-          <span id="exportVideoLabel">导出视频</span>
+          <span id="exportVideoLabel" data-i18n="exportVideo">导出视频</span>
         </button>
       </div>
     </header>
 
-    <!-- 主体布局 -->
+    <!-- Workspace -->
     <main class="workspace">
-      <!-- 左侧预览舞台 -->
+      <!-- Preview stage -->
       <section class="stage-column">
         <div class="stage-wrapper" id="stageWrapper">
           <div class="canvas-frame" id="canvasFrame" data-ratio="16:9">
@@ -48,32 +52,32 @@
               <div class="export-text" id="exportText">正在渲染导出 0%</div>
               <div class="export-bar"><div class="export-bar-fill" id="exportBarFill"></div></div>
             </div>
-            <div class="fullscreen-hint" id="fullscreenHint">
+            <div class="fullscreen-hint" id="fullscreenHint" data-i18n-html="fullscreenHint">
               按 <kbd>Space</kbd> 播放/暂停 · <kbd>R</kbd> 重播 · <kbd>ESC</kbd> 退出全屏
             </div>
           </div>
         </div>
 
-        <!-- 播放控制条 -->
+        <!-- Transport bar -->
         <div class="transport-bar">
-          <button id="btnPlayPause" class="icon-btn icon-btn-primary" title="播放 / 暂停 (Space)">
+          <button id="btnPlayPause" class="icon-btn icon-btn-primary" data-i18n-title="playPauseTitle" title="播放 / 暂停 (Space)">
             <svg id="iconPause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
             <svg id="iconPlay" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:none"><path d="M7 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 7 5.2Z"/></svg>
           </button>
-          <button id="btnReplay" class="icon-btn" title="从头重播 (R)">
+          <button id="btnReplay" class="icon-btn" data-i18n-title="replayTitle" title="从头重播 (R)">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
           </button>
 
           <div class="timeline-group">
             <span class="time-label" id="currentTime">0.00s</span>
-            <input type="range" id="timelineSlider" class="timeline-slider" min="0" max="1000" value="0" aria-label="动画进度" />
+            <input type="range" id="timelineSlider" class="timeline-slider" min="0" max="1000" value="0" aria-label="Animation progress" />
             <span class="time-label time-total" id="totalTime">3.00s</span>
           </div>
 
-          <button id="btnLoop" class="icon-btn is-active" title="循环播放">
+          <button id="btnLoop" class="icon-btn is-active" data-i18n-title="loopTitle" title="循环播放">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
           </button>
-          <button id="btnSound" class="icon-btn" title="开启 / 关闭鼓点与点击音效">
+          <button id="btnSound" class="icon-btn" data-i18n-title="soundTitle" title="开启 / 关闭鼓点与点击音效">
             <svg id="iconSoundOff" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
             <svg id="iconSoundOn" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           </button>
@@ -82,35 +86,35 @@
         <div class="stage-meta">
           <span id="metaResolution">1920 × 1080 · 16:9</span>
           <span class="dot">•</span>
-          <span id="metaStage">幕 1/5 · WORKING 闪烁</span>
+          <span id="metaStage">幕 1/5 · 状态灯闪烁</span>
           <span class="dot">•</span>
-          <span>快捷键：<kbd>Space</kbd> / <kbd>R</kbd> / <kbd>F</kbd></span>
+          <span data-i18n-html="shortcutsMeta">快捷键：<kbd>Space</kbd> / <kbd>R</kbd> / <kbd>F</kbd></span>
         </div>
       </section>
 
-      <!-- 右侧控制面板 -->
+      <!-- Inspector panel -->
       <aside class="inspector">
-        <!-- 核心文字 -->
+        <!-- Text -->
         <div class="panel-card">
-          <div class="panel-title">文字内容</div>
+          <div class="panel-title" data-i18n="cardText">文字内容</div>
           <div class="text-preview-inputs">
             <div class="field">
-              <label for="inputLeft">左侧主文字（白字）</label>
-              <input type="text" id="inputLeft" value="Gemini" maxlength="24" placeholder="输入左侧文字" autocomplete="off" />
+              <label for="inputLeft" data-i18n="labelLeft">左侧主文字（白字）</label>
+              <input type="text" id="inputLeft" value="Gemini" maxlength="24" data-i18n-placeholder="phLeft" placeholder="输入左侧文字" autocomplete="off" />
             </div>
             <div class="field">
-              <label for="inputRight">右侧徽章（黑字）</label>
-              <input type="text" id="inputRight" class="input-accent" value="hub" maxlength="24" placeholder="输入徽章文字" autocomplete="off" />
+              <label for="inputRight" data-i18n="labelRight">右侧徽章（黑字）</label>
+              <input type="text" id="inputRight" class="input-accent" value="hub" maxlength="24" data-i18n-placeholder="phRight" placeholder="输入徽章文字" autocomplete="off" />
             </div>
           </div>
 
           <div class="text-preview-inputs">
             <div class="field">
-              <label for="inputSubtitle">下方副标题（可选）</label>
-              <input type="text" id="inputSubtitle" class="input-small" value="antigravity" maxlength="32" placeholder="留空则隐藏" autocomplete="off" />
+              <label for="inputSubtitle" data-i18n="labelSub">下方副标题（可选）</label>
+              <input type="text" id="inputSubtitle" class="input-small" value="antigravity" maxlength="32" data-i18n-placeholder="phSub" placeholder="留空则隐藏" autocomplete="off" />
             </div>
             <div class="field" id="statusFieldWrap">
-              <label for="inputStatus">开场状态词</label>
+              <label for="inputStatus" data-i18n="labelStatus">开场状态词</label>
               <input type="text" id="inputStatus" class="input-small input-accent" value="WORKING" maxlength="16" placeholder="WORKING" autocomplete="off" />
             </div>
           </div>
@@ -119,17 +123,17 @@
             <button type="button" class="chip" data-left="Gemini" data-right="hub" data-sub="antigravity" data-status="WORKING">Gemini hub</button>
             <button type="button" class="chip" data-left="Code" data-right="hub" data-sub="developer" data-status="CODING">Code hub</button>
             <button type="button" class="chip" data-left="Corn" data-right="hub" data-sub="crispy studio" data-status="LOADING">Corn hub</button>
-            <button type="button" class="chip" data-left="摸鱼" data-right="社区" data-sub="take a break" data-status="CHILLING">摸鱼 社区</button>
+            <button type="button" class="chip" id="chipExtra" data-left="摸鱼" data-right="社区" data-sub="take a break" data-status="CHILLING">摸鱼 社区</button>
           </div>
         </div>
 
-        <!-- 动画与时长 -->
+        <!-- Animation & timing -->
         <div class="panel-card">
-          <div class="panel-title">动画与时长</div>
+          <div class="panel-title" data-i18n="cardAnim">动画与时长</div>
 
           <div class="field">
             <div class="field-header">
-              <label for="durationSlider">动画总时长（秒）</label>
+              <label for="durationSlider" data-i18n="labelDuration">动画总时长（秒）</label>
               <div class="inline-number">
                 <input type="number" id="durationNumber" min="0.8" max="15" step="0.1" value="3.0" />
                 <span>s</span>
@@ -137,33 +141,33 @@
             </div>
             <input type="range" id="durationSlider" min="0.8" max="15" step="0.1" value="3.0" />
             <div class="duration-quick">
-              <button type="button" class="mini-btn" data-duration="2.0">2.0s 快切</button>
-              <button type="button" class="mini-btn is-active" data-duration="3.0">3.0s 原片</button>
-              <button type="button" class="mini-btn" data-duration="4.5">4.5s 舒展</button>
-              <button type="button" class="mini-btn" data-duration="6.0">6.0s 慢放</button>
+              <button type="button" class="mini-btn" data-duration="2.0" data-i18n="durSnappy">2.0s 快切</button>
+              <button type="button" class="mini-btn is-active" data-duration="3.0" data-i18n="durReplica">3.0s 原片</button>
+              <button type="button" class="mini-btn" data-duration="4.5" data-i18n="durSmooth">4.5s 舒展</button>
+              <button type="button" class="mini-btn" data-duration="6.0" data-i18n="durSlow">6.0s 慢放</button>
             </div>
           </div>
 
           <div class="field">
-            <label>动画风格</label>
+            <label data-i18n="labelStyle">动画风格</label>
             <div class="segmented" id="styleSegment">
-              <button type="button" class="seg-btn is-active" data-style="story">原片复刻</button>
-              <button type="button" class="seg-btn" data-style="classic">经典弹入</button>
-              <button type="button" class="seg-btn" data-style="slide">撞击汇聚</button>
-              <button type="button" class="seg-btn" data-style="type">打字弹出</button>
+              <button type="button" class="seg-btn is-active" data-style="story" data-i18n="styleStory">原片复刻</button>
+              <button type="button" class="seg-btn" data-style="classic" data-i18n="styleClassic">经典弹入</button>
+              <button type="button" class="seg-btn" data-style="slide" data-i18n="styleSlide">撞击汇聚</button>
+              <button type="button" class="seg-btn" data-style="type" data-i18n="styleType">打字弹出</button>
             </div>
           </div>
 
           <div class="field-row">
             <div class="field">
-              <label>排列方向</label>
+              <label data-i18n="labelLayout">排列方向</label>
               <div class="segmented" id="layoutSegment">
-                <button type="button" class="seg-btn is-active" data-layout="horizontal">横排</button>
-                <button type="button" class="seg-btn" data-layout="vertical">竖排</button>
+                <button type="button" class="seg-btn is-active" data-layout="horizontal" data-i18n="layoutH">横排</button>
+                <button type="button" class="seg-btn" data-layout="vertical" data-i18n="layoutV">竖排</button>
               </div>
             </div>
             <div class="field">
-              <label>画面比例</label>
+              <label data-i18n="labelRatio">画面比例</label>
               <div class="segmented" id="ratioSegment">
                 <button type="button" class="seg-btn is-active" data-ratio="16:9">16:9</button>
                 <button type="button" class="seg-btn" data-ratio="9:16">9:16</button>
@@ -175,44 +179,44 @@
           <div class="toggle-grid">
             <label class="toggle">
               <input type="checkbox" id="chkSheen" />
-              <span>徽章高光扫过</span>
+              <span data-i18n="optSheen">徽章高光扫过</span>
             </label>
             <label class="toggle">
               <input type="checkbox" id="chkFadeOut" />
-              <span>结尾平滑淡出</span>
+              <span data-i18n="optFadeOut">结尾平滑淡出</span>
             </label>
             <label class="toggle">
               <input type="checkbox" id="chkBreathe" />
-              <span>定格微呼吸</span>
+              <span data-i18n="optBreathe">定格微呼吸</span>
             </label>
             <label class="toggle">
               <input type="checkbox" id="chkVignette" />
-              <span>暗角氛围</span>
+              <span data-i18n="optVignette">暗角氛围</span>
             </label>
           </div>
         </div>
 
-        <!-- 外观与配色 -->
+        <!-- Appearance & colors -->
         <div class="panel-card">
-          <div class="panel-title">外观与配色</div>
+          <div class="panel-title" data-i18n="cardAppearance">外观与配色</div>
 
           <div class="theme-swatches" id="themeSwatches">
-            <button type="button" class="swatch is-active" data-theme="classic" title="原片橙黑 #FF9200">
+            <button type="button" class="swatch is-active" data-theme="classic" data-i18n-title="themeClassic" title="原片橙黑 #FF9200">
               <span style="background:#000000"></span><span style="background:#FF9200"></span>
             </button>
-            <button type="button" class="swatch" data-theme="cyan" title="电光蓝黑">
+            <button type="button" class="swatch" data-theme="cyan" data-i18n-title="themeCyan" title="电光蓝黑">
               <span style="background:#000000"></span><span style="background:#22d3ee"></span>
             </button>
-            <button type="button" class="swatch" data-theme="pink" title="赛博粉黑">
+            <button type="button" class="swatch" data-theme="pink" data-i18n-title="themePink" title="赛博粉黑">
               <span style="background:#06040a"></span><span style="background:#ff3b8d"></span>
             </button>
-            <button type="button" class="swatch" data-theme="emerald" title="翡翠绿黑">
+            <button type="button" class="swatch" data-theme="emerald" data-i18n-title="themeEmerald" title="翡翠绿黑">
               <span style="background:#000000"></span><span style="background:#10b981"></span>
             </button>
-            <button type="button" class="swatch" data-theme="red" title="影院红黑">
+            <button type="button" class="swatch" data-theme="red" data-i18n-title="themeRed" title="影院红黑">
               <span style="background:#000000"></span><span style="background:#ff3b30"></span>
             </button>
-            <button type="button" class="swatch" data-theme="gold" title="流金白黑">
+            <button type="button" class="swatch" data-theme="gold" data-i18n-title="themeGold" title="流金白黑">
               <span style="background:#050506"></span><span style="background:#f5c518"></span>
             </button>
           </div>
@@ -220,25 +224,25 @@
           <div class="color-row">
             <label class="color-picker">
               <input type="color" id="colorBg" value="#000000" />
-              <span>背景</span>
+              <span data-i18n="colBg">背景</span>
             </label>
             <label class="color-picker">
               <input type="color" id="colorLeft" value="#ffffff" />
-              <span>左字</span>
+              <span data-i18n="colLeft">左字</span>
             </label>
             <label class="color-picker">
               <input type="color" id="colorBadgeBg" value="#ff9200" />
-              <span>徽章</span>
+              <span data-i18n="colBadge">徽章</span>
             </label>
             <label class="color-picker">
               <input type="color" id="colorBadgeText" value="#000000" />
-              <span>右字</span>
+              <span data-i18n="colBadgeText">右字</span>
             </label>
           </div>
 
           <div class="field">
             <div class="field-header">
-              <label for="scaleSlider">字号缩放</label>
+              <label for="scaleSlider" data-i18n="labelScale">字号缩放</label>
               <span class="value-badge" id="scaleValue">100%</span>
             </div>
             <input type="range" id="scaleSlider" min="50" max="145" step="1" value="100" />
@@ -246,7 +250,7 @@
 
           <div class="field">
             <div class="field-header">
-              <label for="radiusSlider">徽章圆角</label>
+              <label for="radiusSlider" data-i18n="labelRadius">徽章圆角</label>
               <span class="value-badge" id="radiusValue">8%</span>
             </div>
             <input type="range" id="radiusSlider" min="0" max="45" step="1" value="8" />
@@ -254,7 +258,7 @@
 
           <div class="field">
             <div class="field-header">
-              <label for="gapSlider">图文间距</label>
+              <label for="gapSlider" data-i18n="labelGap">图文间距</label>
               <span class="value-badge" id="gapValue">1.0×</span>
             </div>
             <input type="range" id="gapSlider" min="0" max="2.5" step="0.05" value="1" />
